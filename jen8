@@ -1,0 +1,23 @@
+pipeline {
+    agent any
+    parameters {
+        choice(
+            name: 'TARGET_ENV',
+            choices: ['Development', 'Testing', 'Production'],
+            description: 'Select the target environment'
+        )
+        string(
+            name: 'BUILD_OWNER',
+            defaultValue: 'Student',
+            description: 'Enter the build owner'
+        )
+    }
+    stages {
+        stage('Display Parameters') {
+            steps {
+                echo "Environment: ${params.TARGET_ENV}"
+                echo "Build owner: ${params.BUILD_OWNER}"
+            }
+        }
+    }
+}

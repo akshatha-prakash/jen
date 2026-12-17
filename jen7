@@ -1,0 +1,39 @@
+pipeline {
+    agent any
+    stages {
+        stage('Checkout') {
+            steps {
+                echo 'Fetching source code from GitHub'
+
+                git branch: 'main',
+                    url: ' https://github.com/akshatha-prakash/akshatha-prakash.git'
+            }
+        }
+        stage('Build') {
+            steps {
+                echo 'Build process started'
+                bat 'echo Building the project...'
+            }
+        }
+        stage('Test') {
+            steps {
+                echo 'Testing the project'
+                bat 'echo All tests completed successfully'
+            }
+        }
+        stage('Deploy') {
+            steps {
+                echo 'Deployment process started'
+                bat 'echo Deployment completed'
+            }
+        }
+    }
+    post {
+        success {
+            echo 'CI Pipeline executed successfully!'
+        }
+        failure {
+            echo 'CI Pipeline failed!'
+        }
+    }
+}
